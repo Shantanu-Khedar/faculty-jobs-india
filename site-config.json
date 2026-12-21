@@ -1,0 +1,15 @@
+{
+  "note": "Settings for the website. myView is the view the Home page offers first and the one the feed-mine.xml and deadlines-mine.ics files follow. failureAlerts: open a GitHub issue (GitHub emails you) when a daily check stops. recentDays: a notice with no last date counts as probably still open for this many days after the date it was issued.",
+  "siteUrl": "https://shantanu-khedar.github.io/faculty-jobs-india/",
+  "repo": "Shantanu-Khedar/faculty-jobs-india",
+  "owner": "Shantanu-Khedar",
+  "myView": {
+    "label": "Mathematics in Haryana, Punjab, Chandigarh & Delhi",
+    "subjects": ["Mathematics"],
+    "states": ["Haryana", "Punjab", "Chandigarh", "Delhi"],
+    "includeUnread": true
+  },
+  "failureAlerts": true,
+  "newPostAlerts": false,
+  "recentDays": 45
+}

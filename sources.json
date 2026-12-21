@@ -7921,6 +7921,30 @@
    "url": "https://puccd.puchd.ac.in/",
    "note": "Constituent college of Panjab University",
    "follow": true
+  },
+  {
+   "name": "Panjab University – vacancies in affiliated colleges",
+   "state": "Punjab",
+   "type": "College recruitment portal",
+   "url": "https://facultyjobs.puchd.ac.in/",
+   "note": "Panjab University's portal where its affiliated colleges in Punjab and Chandigarh advertise posts (aided and private)",
+   "follow": false
+  },
+  {
+   "name": "FacultyPlus – Haryana adverts",
+   "state": "Haryana",
+   "type": "Job-site listing (FacultyPlus)",
+   "url": "https://www.facultyplus.com/category/jobs-by-location/haryana/",
+   "note": "Backup: a job site that copies faculty adverts from newspapers and college websites. Includes private colleges; check the official notice",
+   "follow": false
+  },
+  {
+   "name": "FacultyPlus – Punjab adverts",
+   "state": "Punjab",
+   "type": "Job-site listing (FacultyPlus)",
+   "url": "https://www.facultyplus.com/category/jobs-by-location/punjab/",
+   "note": "Backup: a job site that copies faculty adverts from newspapers and college websites. Includes private colleges; check the official notice",
+   "follow": false
   }
  ]
 }
