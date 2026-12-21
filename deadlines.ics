@@ -6,8 +6,21 @@ METHOD:PUBLISH
 X-WR-CALNAME:Faculty job last dates (India)
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
+UID:4ee988d30f5dd0@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Last date: Walk-in Interview for Teaching Associate and Teachi
+ ng Assistant Positions in Biochemistry\, Forensic Science and Cyber S
+ e (Gujarat University)
+DESCRIPTION:https://beta.gujaratuniversity.ac.in/data/pdfs/Recruitment
+ /Adobe Scan Dec 19\, 2026.pdf
+URL:https://beta.gujaratuniversity.ac.in/data/pdfs/Recruitment/Adobe S
+ can Dec 19\, 2026.pdf
+END:VEVENT
+BEGIN:VEVENT
 UID:e11c4a1faf0b79@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Last date: Notification regarding walk-in-interview for engage
@@ -19,20 +32,8 @@ URL:https://www.aus.ac.in/wp-content/uploads/2026/12/Guest-Faculty-Dep
  tt-of-Life-Science-Bioinformatics-AUDC-1.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:bbf390e92be1e0@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261222
-DTEND;VALUE=DATE:20261223
-SUMMARY:Last date: Notice Faculty Recruitment ITEP Course (BA B.Ed.\, 
- B.Sc. B.Ed.) (Dr. Bhimrao Ambedkar University\, Agra)
-DESCRIPTION:https://dbrau.ac.in/wp-content/uploads/2026/12/B.Ed-genera
- l-notice.pdf
-URL:https://dbrau.ac.in/wp-content/uploads/2026/12/B.Ed-general-notice
- .pdf
-END:VEVENT
-BEGIN:VEVENT
 UID:968b0b772a6d80@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Last date: Notice Faculty Recruitment ITEP Course (BA B.Ed.\, 
@@ -44,33 +45,33 @@ URL:https://dbrau.ac.in/wp-content/uploads/2026/12/Vacant-Postion-Deta
  ils.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:40017192cd25de@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Last date: View – Faculty Recruitment 2026 Schedule2 Update8
-  (NIT Tiruchirappalli)
-DESCRIPTION:https://www.nitt.edu/home/other/jobs/faculty_recruitment_2
- 026/Faculty_Recruitment_2026_Schedule2_Update8.pdf
-URL:https://www.nitt.edu/home/other/jobs/faculty_recruitment_2026/Facu
- lty_Recruitment_2026_Schedule2_Update8.pdf
+UID:bbf390e92be1e0@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Last date: Notice Faculty Recruitment ITEP Course (BA B.Ed.\, 
+ B.Sc. B.Ed.) (Dr. Bhimrao Ambedkar University\, Agra)
+DESCRIPTION:https://dbrau.ac.in/wp-content/uploads/2026/12/B.Ed-genera
+ l-notice.pdf
+URL:https://dbrau.ac.in/wp-content/uploads/2026/12/B.Ed-general-notice
+ .pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:4ee988d30f5dd0@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Last date: Walk-in Interview for Teaching Associate and Teachi
- ng Assistant Positions in Biochemistry\, Forensic Science and Cyber S
- e (Gujarat University)
-DESCRIPTION:https://beta.gujaratuniversity.ac.in/data/pdfs/Recruitment
- /Adobe Scan Dec 19\, 2026.pdf
-URL:https://beta.gujaratuniversity.ac.in/data/pdfs/Recruitment/Adobe S
- can Dec 19\, 2026.pdf
+UID:2d6e4893d71793@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Last date: Teaching Staff Recruitment 2026 at Goswami Ganesh D
+ utt Sanatan Dharma College\, Palwal\, Haryana (FacultyPlus – Haryan
+ a adverts)
+DESCRIPTION:https://www.facultyplus.com/teaching-staff-recruitment-202
+ 6-at-goswami-ganesh-dutt-sanatan-dharma-college-palwal-haryana/
+URL:https://www.facultyplus.com/teaching-staff-recruitment-2026-at-gos
+ wami-ganesh-dutt-sanatan-dharma-college-palwal-haryana/
 END:VEVENT
 BEGIN:VEVENT
 UID:97e83c0594cffc@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Last date: Detailed Advertisement Notice No. 19 of 2026 for th
@@ -81,7 +82,7 @@ URL:https://www.kashmiruniversity.net/events/11225.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:70ba353663afa8@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Last date: Advertisement Notice No. 19 of 2026 for the Posts o
@@ -92,7 +93,7 @@ URL:https://www.kashmiruniversity.net/events/11216.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:67c61abcdc676d@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Last date: Detailed Advertisement Notice No. 19 of 2026 for th
@@ -103,7 +104,7 @@ URL:https://www.kashmiruniversity.net/jobs/3128.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:a29174f5b2d9b5@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Last date: Advertisement Notice No. 19 of 2026 for the Posts o
@@ -114,7 +115,7 @@ URL:https://www.kashmiruniversity.net/jobs/3126.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:107e94eef8c44a@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Last date: Advertisement Notice No. 19 of 2026 dated 13-11-202
@@ -126,17 +127,8 @@ URL:https://kashmiruniversity.net/Recruitment/Files/Notification/ac86f
  e73-ffb9-424c-9ade-3182e3c7c6b6.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:1d2f802178df07@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Last date: Guest Faculty (University of Hyderabad)
-DESCRIPTION:https://uohyd.ac.in/careers-uoh/files/postings/12051.pdf
-URL:https://uohyd.ac.in/careers-uoh/files/postings/12051.pdf
-END:VEVENT
-BEGIN:VEVENT
 UID:6816c2ff4bf463@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Last date: Advertisement Notice No. 20 of 2026 – for the Pos
@@ -147,7 +139,7 @@ URL:https://www.kashmiruniversity.net/events/11228.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:baff459ad09abc@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Last date: Advertisement Notice No. 20 of 2026 – for the Pos
@@ -158,7 +150,7 @@ URL:https://www.kashmiruniversity.net/jobs/3131.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:e261312c7dad59@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Last date: Advertisement Notice No. 20 of 2026 dated 19-11-202
@@ -170,19 +162,8 @@ URL:https://kashmiruniversity.net/Recruitment/Files/Notification/69451
  6ff-5cd8-4e7d-8f55-134d8111e009.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:9e555cbb4b0c26@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261225
-DTEND;VALUE=DATE:20261226
-SUMMARY:Last date: Advertisement for the position of Assistant Profess
- or at PHTBS Department on contract basis Teaching Deadline: Dec 25\, 
- 2 (NIFTEM Kundli)
-DESCRIPTION:https://niftem.ac.in/career/jobs?tab=openings
-URL:https://niftem.ac.in/career/jobs?tab=openings
-END:VEVENT
-BEGIN:VEVENT
 UID:2afebc386e8de8@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Last date: Advertisement for the position of Assistant Profess
@@ -193,8 +174,19 @@ URL:https://niftem.ac.in/storage/careers/openings/LYOEmdCiR6iwh1vznXVj
  ZqTJ4GN1IohKiP2Yy2iJ.pdf
 END:VEVENT
 BEGIN:VEVENT
+UID:9e555cbb4b0c26@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Last date: Advertisement for the position of Assistant Profess
+ or at PHTBS Department on contract basis Teaching Deadline: Dec 25\, 
+ 2 (NIFTEM Kundli)
+DESCRIPTION:https://niftem.ac.in/career/jobs?tab=openings
+URL:https://niftem.ac.in/career/jobs?tab=openings
+END:VEVENT
+BEGIN:VEVENT
 UID:bf154a07a4cf23@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Last date: Online applications are invited for appointment to 
@@ -207,7 +199,7 @@ URL:https://docs.uoc.ac.in/website/vacancies/2026-12-15%2011:59:20_vac
 END:VEVENT
 BEGIN:VEVENT
 UID:d9d4d414b4e753@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Last date: Revised Notice of Faculty Recruitment 2026 (AIIMS M
@@ -218,8 +210,21 @@ URL:https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/Rev
  ised-Notice-of-Faculty-Recruitment-2026.pdf
 END:VEVENT
 BEGIN:VEVENT
+UID:6ea29cee600a73@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Last date: Advertisement for the post of Guest Faculty in the 
+ various Departments - Institute of Home Economics (University of Delh
+ i)
+DESCRIPTION:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\
+ ,0&cntnt01articleid=19409&cntnt01returnid=219
+URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
+ 01articleid=19409&cntnt01returnid=219
+END:VEVENT
+BEGIN:VEVENT
 UID:c700d08327a1cc@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Last date: Advertisement No 05/2026 for the posts of Officer\,
@@ -229,19 +234,8 @@ DESCRIPTION:https://www.gadvasu.in/notices/detail/14487
 URL:https://www.gadvasu.in/notices/detail/14487
 END:VEVENT
 BEGIN:VEVENT
-UID:ab8eb86f92db2b@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20261229
-DTEND;VALUE=DATE:20261230
-SUMMARY:Last date: Walk in interview for teaching positions on tempora
- ry basic against the advt.no Advt. No. TF-11/2026 (Shri Krishna AYUSH
-  University)
-DESCRIPTION:https://skau.ac.in/downloads/news/3b3aac6736d79b71.pdf
-URL:https://skau.ac.in/downloads/news/3b3aac6736d79b71.pdf
-END:VEVENT
-BEGIN:VEVENT
 UID:aa8fb7a69ee33b@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Last date: Advertisement No.06/2026 for the posts of Professor
@@ -254,7 +248,7 @@ URL:https://upvetuniv.edu.in/wp-content/uploads/2026/11/Ad-No.-06_2026
 END:VEVENT
 BEGIN:VEVENT
 UID:5c7a90ca545c13@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Last date: Advertisement No.07/2026 for the post of Assistant 
@@ -266,20 +260,20 @@ URL:https://upvetuniv.edu.in/wp-content/uploads/2026/11/Ad-No.-07_2026
  -Date-30.11.2026.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:0053f44578df2e@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+UID:18e729c284a40a@faculty-jobs-india
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
-SUMMARY:Last date: Download – ASSISTANT PROFESSOR (West Bengal Colle
- ge Service Commission)
-DESCRIPTION:https://www.wbcsconline.in/UploadDocument/Notice/743/ASSIS
- TANT%20PROFESSOR.pdf
-URL:https://www.wbcsconline.in/UploadDocument/Notice/743/ASSISTANT%20P
- ROFESSOR.pdf
+SUMMARY:Last date: Adjunct Professor and Fellow Recruitment 2026 at NI
+ T Kurukshetra\, Haryana (FacultyPlus – Haryana adverts)
+DESCRIPTION:https://www.facultyplus.com/adjunct-professor-and-fellow-r
+ ecruitment-2026-at-nit-kurukshetra-haryana/
+URL:https://www.facultyplus.com/adjunct-professor-and-fellow-recruitme
+ nt-2026-at-nit-kurukshetra-haryana/
 END:VEVENT
 BEGIN:VEVENT
 UID:df1bf6e12659b1@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Last date: Rolling Advertisement (IIT Delhi)
@@ -289,8 +283,21 @@ URL:https://home.iitd.ac.in/jobs-iitd/uploads/Rolling-Advt.IITD-2026-P
  ROF-2_w.e.f.17.11.2026.pdf
 END:VEVENT
 BEGIN:VEVENT
+UID:070a3600506f0a@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Walk-in: Advertisement for Guest Faculty in the Department of 
+ Physical Education - Bhaskaracharya College of Applied Sciences (Univ
+ ersity of Delhi)
+DESCRIPTION:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\
+ ,0&cntnt01articleid=19403&cntnt01returnid=219
+URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
+ 01articleid=19403&cntnt01returnid=219
+END:VEVENT
+BEGIN:VEVENT
 UID:e772ecc0dfdaad@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Last date: सत्र 2026-27 के लिए विद्
@@ -304,8 +311,85 @@ URL:https://www.hju.ac.in/announcements/communique/Notification of Vid
  ya Sambal 2026-27.pdf
 END:VEVENT
 BEGIN:VEVENT
+UID:7474e5d9bb9096@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Last date: ADVERTISEMENT FOR GUEST FACULTY POSITION CIVIL ENGI
+ NEERING DEPARTMENT NIT MEGHALAYA (NIT Meghalaya)
+DESCRIPTION:https://www.nitm.ac.in/news_details.php?p=1859
+URL:https://www.nitm.ac.in/news_details.php?p=1859
+END:VEVENT
+BEGIN:VEVENT
+UID:0a14421e9b4176@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Last date: ADVERTISEMENT FOR FACULTY POSITIONS AT NIT MEGHALAY
+ A (NIT Meghalaya)
+DESCRIPTION:https://www.nitm.ac.in/news_details.php?p=1850
+URL:https://www.nitm.ac.in/news_details.php?p=1850
+END:VEVENT
+BEGIN:VEVENT
+UID:32cf8e4ec910c1@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Walk-in: Walk-in Interview Advertisement for Faculty on Tempor
+ ary Basis (Applied Sciences) (NIT Goa)
+DESCRIPTION:https://www.nitgoa.ac.in/uploads/Physics_Advertisement.pdf
+URL:https://www.nitgoa.ac.in/uploads/Physics_Advertisement.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:3b56353365495a@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Last date: Advertisement for Faculty Positions (Advt. No. IISE
+ RBPR/DOFA/2026/01) has been published → (IISER Berhampur)
+DESCRIPTION:https://www.iiserbpr.ac.in/announcement/view/ac0a6d4264258
+ d45868b37f0af37d793
+URL:https://www.iiserbpr.ac.in/announcement/view/ac0a6d4264258d45868b3
+ 7f0af37d793
+END:VEVENT
+BEGIN:VEVENT
+UID:d3211b2623faff@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Last date: Engagement of Guest Faculty Positions (Central Univ
+ ersity of Tamil Nadu)
+DESCRIPTION:https://cutn.ac.in/wp-content/uploads/2026/12/CUTN_Guest_F
+ aculty_Advt_No_03_2026_Dept_of_PE_S_21122026.pdf
+URL:https://cutn.ac.in/wp-content/uploads/2026/12/CUTN_Guest_Faculty_A
+ dvt_No_03_2026_Dept_of_PE_S_21122026.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:d7ddd6ecde0c9d@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Last date: Engagement of Guest Faculty Positions Application F
+ orm 21.12.2026 08.01.2027 — Active (Central University of Tamil Nad
+ u)
+DESCRIPTION:https://cutn.ac.in/wp-content/uploads/2026/12/Application_
+ for_Guest-Faculty_dpes_21122026.docx
+URL:https://cutn.ac.in/wp-content/uploads/2026/12/Application_for_Gues
+ t-Faculty_dpes_21122026.docx
+END:VEVENT
+BEGIN:VEVENT
+UID:a30ac42120526a@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Last date: Advertisement for Guest Faculty Position in the Com
+ puter Science and Engineering Department at NITM (NIT Meghalaya)
+DESCRIPTION:https://www.nitm.ac.in/news_details.php?p=1857
+URL:https://www.nitm.ac.in/news_details.php?p=1857
+END:VEVENT
+BEGIN:VEVENT
 UID:4637bc8d05fba9@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Last date: Teaching & Teaching Posts Recruitment Notification 
@@ -317,7 +401,7 @@ URL:https://nsktu.ac.in/storage/2026/12/RECRUITMENT_NOTIFICATION_3-12-
 END:VEVENT
 BEGIN:VEVENT
 UID:7ebbc83966a91c@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Last date: ADVERTISEMENT FOR DIRECT RECRUITMENT OF FACULTY POS
@@ -332,7 +416,7 @@ URL:https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/11/ADV
 END:VEVENT
 BEGIN:VEVENT
 UID:ddb981fa241323@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Last date: Lecturer (Botany) at Sericultural Training Institut
@@ -342,7 +426,7 @@ URL:https://apsc.nic.in/advt_2026/Advt_13_2026.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:8b2bfb13e0f9f7@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Last date: IIT Mandi invites Online Applications for positions
@@ -355,7 +439,7 @@ URL:http://iitmandi.ac.in/recruitment/Advertisement_2026_Associate_Pro
 END:VEVENT
 BEGIN:VEVENT
 UID:a46f0685be246d@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Last date: Assistant Professor (on Contract) in the Department
@@ -365,7 +449,7 @@ URL:https://recruit.cusat.ac.in/files/NOTIFICATION_496.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:53c4fa841d0a64@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Last date: Re-notification -2 : Applications Invited- Assistan
@@ -378,7 +462,7 @@ URL:https://www.mgu.ac.in/uploads/2026/12/8945505_Online-Thirukkural-Q
 END:VEVENT
 BEGIN:VEVENT
 UID:fd2212e38f93d8@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Last date: ROLLING ADVERTISEMENT FOR FACULTY RECRUITMENT SPECI
@@ -388,7 +472,7 @@ URL:https://iimamritsar.ac.in/img/2323.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:d0aac97180344b@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Last date: Ref. No. IIM ASR/DIR OFF/FRS - 2322 ROLLING ADVERTI
@@ -399,7 +483,7 @@ URL:https://iimamritsar.ac.in/storage/files/2322.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:c7fd627b95488c@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Last date: Ref. No. IIM ASR/DIR OFF/FRS/SRD - 2323 ROLLING ADV
@@ -410,7 +494,7 @@ URL:https://iimamritsar.ac.in/storage/files/2323.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:afcf9f65d74090@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Last date: Tenure Track Faculty Positions (SSH) (IIIT-Delhi)
@@ -421,7 +505,7 @@ URL:https://iiitd.ac.in/sites/default/files/docs/positions/2026/Fac Re
 END:VEVENT
 BEGIN:VEVENT
 UID:3a326a2964b5e6@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Last date: Assistant Professor (on Contract) - Naval Architect
@@ -431,7 +515,7 @@ URL:https://recruit.cusat.ac.in/files/NOTIFICATION_494.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:aa7e4dbf3fd3af@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Last date: Dec 26 Recruitment New INSTRUCTIONS FOR CANDIDATES 
@@ -444,7 +528,7 @@ URL:https://www.andhrauniversity.edu.in/file-desk/notices/notice_17976
 END:VEVENT
 BEGIN:VEVENT
 UID:6385588ce869f2@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Last date: Dec 26 Recruitment New Notification for DPIIT-IPR C
@@ -457,7 +541,7 @@ URL:https://www.andhrauniversity.edu.in/file-desk/notices/notice_17976
 END:VEVENT
 BEGIN:VEVENT
 UID:72af067ac72f98@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Last date: 19-12-2026 Notification for DPIIT-IPR CHAIR PROFESS
@@ -470,7 +554,7 @@ URL:https://www.andhrauniversity.edu.in/file-desk/updates/19-12-2026/6
 END:VEVENT
 BEGIN:VEVENT
 UID:33b8197acb980e@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Last date: View – 1797483305066 Faculty Recruitment Advertis
@@ -482,7 +566,7 @@ URL:https://api.nitap.ac.in/nitap/documents/cmmopvzkf000007ohp63p4zvb/
 END:VEVENT
 BEGIN:VEVENT
 UID:66ecd826a93a2b@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Last date: View – 1797602900572 Faculty Recruitment Advertis
@@ -495,7 +579,7 @@ URL:https://api.nitap.ac.in/nitap/documents/cmmopvzkf000007ohp63p4zvb/
 END:VEVENT
 BEGIN:VEVENT
 UID:91b8a263a23f43@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Last date: View – 1797583674620 Faculty Recruitment Advertis
@@ -508,7 +592,7 @@ URL:https://api.nitap.ac.in/nitap/documents/cmmopvzkf000007ohp63p4zvb/
 END:VEVENT
 BEGIN:VEVENT
 UID:f1aa44257a3309@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Last date: Application Invited- Assistant Professor on Contrac
@@ -517,28 +601,5 @@ DESCRIPTION:https://www.mgu.ac.in/uploads/2026/11/NIPST-Botany-Notific
  ation.pdf?x76540
 URL:https://www.mgu.ac.in/uploads/2026/11/NIPST-Botany-Notification.pd
  f?x76540
-END:VEVENT
-BEGIN:VEVENT
-UID:fa64c3be86faa2@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20270415
-DTEND;VALUE=DATE:20270416
-SUMMARY:Last date: Re-notification -2 : Applications Invited- Assistan
- t Professor on Contract at IIRBS for Chemistry Discipline (Mahatma Ga
- ndhi University)
-DESCRIPTION:https://www.mgu.ac.in/uploads/2026/12/IIRBS-Chemistry-Reno
- tification-2.pdf?x11448
-URL:https://www.mgu.ac.in/uploads/2026/12/IIRBS-Chemistry-Renotificati
- on-2.pdf?x11448
-END:VEVENT
-BEGIN:VEVENT
-UID:32cf8e4ec910c1@faculty-jobs-india
-DTSTAMP:20261221T165411Z
-DTSTART;VALUE=DATE:20270531
-DTEND;VALUE=DATE:20270601
-SUMMARY:Last date: Walk-in Interview Advertisement for Faculty on Temp
- orary Basis (Applied Sciences) (NIT Goa)
-DESCRIPTION:https://www.nitgoa.ac.in/uploads/Physics_Advertisement.pdf
-URL:https://www.nitgoa.ac.in/uploads/Physics_Advertisement.pdf
 END:VEVENT
 END:VCALENDAR

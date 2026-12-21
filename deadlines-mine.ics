@@ -7,7 +7,7 @@ X-WR-CALNAME:Faculty job last dates — Mathematics in Haryana, Punjab, Chandiga
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:9e555cbb4b0c26@faculty-jobs-india
-DTSTAMP:20261221T165411Z
+DTSTAMP:20261221T181711Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Last date: Advertisement for the position of Assistant Profess
@@ -15,5 +15,30 @@ SUMMARY:Last date: Advertisement for the position of Assistant Profess
  2 (NIFTEM Kundli)
 DESCRIPTION:https://niftem.ac.in/career/jobs?tab=openings
 URL:https://niftem.ac.in/career/jobs?tab=openings
+END:VEVENT
+BEGIN:VEVENT
+UID:6ea29cee600a73@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Last date: Advertisement for the post of Guest Faculty in the 
+ various Departments - Institute of Home Economics (University of Delh
+ i)
+DESCRIPTION:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\
+ ,0&cntnt01articleid=19409&cntnt01returnid=219
+URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
+ 01articleid=19409&cntnt01returnid=219
+END:VEVENT
+BEGIN:VEVENT
+UID:18e729c284a40a@faculty-jobs-india
+DTSTAMP:20261221T181711Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Last date: Adjunct Professor and Fellow Recruitment 2026 at NI
+ T Kurukshetra\, Haryana (FacultyPlus – Haryana adverts)
+DESCRIPTION:https://www.facultyplus.com/adjunct-professor-and-fellow-r
+ ecruitment-2026-at-nit-kurukshetra-haryana/
+URL:https://www.facultyplus.com/adjunct-professor-and-fellow-recruitme
+ nt-2026-at-nit-kurukshetra-haryana/
 END:VEVENT
 END:VCALENDAR
