@@ -1,0 +1,47 @@
+name: Build website data
+
+# Runs after each check (GitHub, India, monthly website check) and once every
+# evening. Merges the results into data/jobs.json and data/status.json, and
+# writes feed.xml and deadlines.ics (see build_site.py). If a daily check has
+# stopped, it opens an issue in this repository so GitHub emails you; the issue
+# closes by itself when the checks work again (turn this off with
+# "failureAlerts": false in site-config.json).
+
+on:
+  workflow_run:
+    workflows: ["Daily notice check", "India check (runs on a computer in India)", "Website audit (runs on the computer in India)"]
+    types: [completed]
+  schedule:
+    - cron: "37 15 * * *"   # every day at 21:07 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Build the website's data, feed and calendar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python build_site.py --watchdog
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data feed.xml feed-mine.xml deadlines.ics deadlines-mine.ics
+          git diff --staged --quiet || (git commit -m "Website data $(date -u +%F)" && for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 7; done)

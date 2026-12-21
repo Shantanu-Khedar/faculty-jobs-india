@@ -1,11 +1,14 @@
 name: Website audit (runs on the computer in India)
 
-# Started by hand from the Actions tab. Opens every listed website from the
-# computer in India and records whether each address really is that
-# institution's site, plus likely replacements for addresses that fail
-# (see audit_sites.py). The result, audit.json, is used to correct sources.json.
+# Runs by itself on the 1st of every month (and by hand from the Actions tab).
+# Opens every listed website from the computer in India and records whether
+# each address really is that institution's site, plus likely replacements for
+# addresses that fail (see audit_sites.py). The result, audit.json, is shown on
+# the website's Status page and is used to correct sources.json.
 
 on:
+  schedule:
+    - cron: "41 5 1 * *"     # 1st of every month, 11:11 IST
   workflow_dispatch:
     inputs:
       states:
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   audit:
     if: github.repository == 'Shantanu-Khedar/faculty-jobs-india'
-    runs-on: [self-hosted, macOS]
+    runs-on: self-hosted          # your Mac, or any other computer in India set up as a runner
     timeout-minutes: 60
     steps:
       - name: Get the code (no git needed)
@@ -40,7 +43,8 @@ jobs:
           if [ ! -x "$UVDIR/uv" ]; then
             mkdir -p "$UVDIR"
             ARCH=$(uname -m); [ "$ARCH" = "arm64" ] && ARCH=aarch64
-            curl -fsSL "https://github.com/astral-sh/uv/releases/latest/download/uv-${ARCH}-apple-darwin.tar.gz" \
+            if [ "$(uname -s)" = "Darwin" ]; then TARGET="$ARCH-apple-darwin"; else TARGET="$ARCH-unknown-linux-gnu"; fi
+            curl -fsSL "https://github.com/astral-sh/uv/releases/latest/download/uv-${TARGET}.tar.gz" \
               | tar -xzf - -C "$UVDIR" --strip-components=1
           fi
           "$UVDIR/uv" --version

@@ -21,7 +21,7 @@ concurrency:
 jobs:
   check:
     if: github.repository == 'Shantanu-Khedar/faculty-jobs-india'
-    runs-on: [self-hosted, macOS]
+    runs-on: self-hosted          # your Mac, or any other computer in India set up as a runner
     timeout-minutes: 110
     steps:
       - name: Get the code (no git needed)
@@ -39,10 +39,22 @@ jobs:
           if [ ! -x "$UVDIR/uv" ]; then
             mkdir -p "$UVDIR"
             ARCH=$(uname -m); [ "$ARCH" = "arm64" ] && ARCH=aarch64
-            curl -fsSL "https://github.com/astral-sh/uv/releases/latest/download/uv-${ARCH}-apple-darwin.tar.gz" \
+            if [ "$(uname -s)" = "Darwin" ]; then TARGET="$ARCH-apple-darwin"; else TARGET="$ARCH-unknown-linux-gnu"; fi
+            curl -fsSL "https://github.com/astral-sh/uv/releases/latest/download/uv-${TARGET}.tar.gz" \
               | tar -xzf - -C "$UVDIR" --strip-components=1
           fi
           "$UVDIR/uv" --version
+
+      - name: Get macOS text recognition for scanned PDFs (optional)
+        id: ocr
+        continue-on-error: true
+        env:
+          UV_CACHE_DIR: ${{ runner.tool_cache }}/uv-cache
+          UV_PYTHON_INSTALL_DIR: ${{ runner.tool_cache }}/uv-python
+        run: |
+          "$RUNNER_TOOL_CACHE/uv/uv" run --no-project --python 3.12 \
+            --with ocrmac --with pypdfium2 --with pillow \
+            python -c "import ocrmac, pypdfium2; print('macOS text recognition ready')"
 
       - name: Check the sites that block servers abroad, and upload india.json
         working-directory: code
@@ -52,7 +64,11 @@ jobs:
           UV_PYTHON_INSTALL_DIR: ${{ runner.tool_cache }}/uv-python
           TIME_BUDGET_SECONDS: "5400"
           READ_WORKERS: "16"
+          OCR_PER_RUN: "300"
+          OCR_OK: ${{ steps.ocr.outcome }}
         run: |
+          EXTRA=""
+          if [ "$OCR_OK" = "success" ]; then EXTRA="--with ocrmac --with pillow"; fi
           "$RUNNER_TOOL_CACHE/uv/uv" run --no-project --python 3.12 \
-            --with requests --with pypdfium2 --with truststore \
+            --with requests --with pypdfium2 --with truststore $EXTRA \
             python check_notices.py --group india --push
