@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing soon – Faculty Jobs India</title>
+<meta name="description" content="Last dates and walk-in interview dates of open faculty posts at government universities and colleges in India, soonest first.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 4px; max-width: 640px; }
+  .cal .dow { font-size: 0.7rem; color: var(--muted); text-align: center; text-transform: uppercase; letter-spacing: 0.05em; }
+  .cal button { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 8px; padding: 5px 0 4px; cursor: pointer; line-height: 1.15; }
+  .cal button:disabled { cursor: default; color: var(--muted); background: transparent; border-color: var(--line2); }
+  .cal button b { display: block; font-size: 0.68rem; color: var(--accent); min-height: 1em; }
+  .cal button.today { border-color: var(--accent); font-weight: 700; }
+  .cal button.has { background: var(--accent-soft); }
+  .cal button.hot { background: var(--soon-soft); }
+  .cal .m { grid-column: 1 / -1; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-top: 6px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="page-head">
+    <h1>Closing soon</h1>
+    <p class="lede">Open posts with a known last date or walk-in date, soonest first. A calendar file adds them to Google Calendar, Outlook or your phone with a reminder 3 days before.</p>
+  </div>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Which posts">
+      <button class="btn small" id="v-mine" type="button">Your view</button>
+      <button class="btn small" id="v-all" type="button">All of India</button>
+    </div>
+    <div class="seg">
+      <label class="sr-only" for="q">Search</label>
+      <input type="search" id="q" placeholder="Filter by subject, university…" style="width:240px">
+      <button class="btn small primary" id="ics" type="button">Add these to my calendar</button>
+    </div>
+  </div>
+  <p class="small muted" id="viewnote"></p>
+  <div id="cal" class="cal" aria-label="Calendar of last dates"></div>
+  <div id="groups"><p class="loading">Loading…</p></div>
+  <div class="callout" style="margin-top:28px">
+    <p><b>Keep your calendar up to date automatically.</b> Subscribe to one of these calendar links (in Google Calendar: “Other calendars → From URL”); it updates every day:</p>
+    <p><a id="sub-mine" href="deadlines-mine.ics">Last dates in your view</a> · <a href="deadlines.ics">Last dates in all of India</a> · RSS: <a href="feed-mine.xml">new posts in your view</a>, <a href="feed.xml">all of India</a></p>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="core.js"></script>
+<script>
+(() => {
+  const {$, el} = FJ;
+  FJ.chrome('closing');
+  let data = null, mode = new URLSearchParams(location.search).get('all') === '1' ? 'all' : 'mine';
+  const base = location.href.replace(/[^/]*(\?.*)?$/, '');
+  $('#sub-mine').href = base + 'deadlines-mine.ics';
+  function rows() {
+    const v = data.myView || {};
+    const q = $('#q').value.trim();
+    const f = mode === 'mine' ? {states: v.states || [], subjects: v.subjects || [], unread: v.includeUnread !== false, show: 'dated', q} : {show: 'dated', q};
+    return FJ.sort(data.items.filter((it) => it.lastDate && FJ.matches(it, f)), 'deadline');
+  }
+  function render() {
+    $('#v-mine').setAttribute('aria-pressed', String(mode === 'mine'));
+    $('#v-all').setAttribute('aria-pressed', String(mode === 'all'));
+    const v = data.myView || {};
+    $('#viewnote').textContent = mode === 'mine' ? 'Your view: ' + (v.label || 'all') + ' (including notices whose subjects couldn’t be read).' : 'All states and subjects.';
+    const list = rows();
+    // calendar: this week and the next five
+    const t = FJ.todayIST(), t0 = FJ.dnum(t);
+    const count = {};
+    list.forEach((it) => { count[it.lastDate] = (count[it.lastDate] || 0) + 1; });
+    const cal = $('#cal'); cal.replaceChildren();
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((d) => cal.append(el('div', 'dow', d)));
+    const start = new Date(t0 * 86400000);
+    const shift = (start.getUTCDay() + 6) % 7;
+    for (let i = -shift; i < 42 - shift; i++) {
+      const day = new Date((t0 + i) * 86400000);
+      const iso = day.toISOString().slice(0, 10);
+      const b = el('button');
+      b.type = 'button';
+      const dn = day.getUTCDate() === 1 || i === 0 ? day.getUTCDate() + ' ' + day.toLocaleDateString('en-IN', {month: 'short', timeZone: 'UTC'}) : String(day.getUTCDate());
+      b.append(dn, el('b', '', count[iso] ? String(count[iso]) : ''));
+      if (iso === t) b.classList.add('today');
+      if (count[iso]) { b.classList.add(i <= 7 ? 'hot' : 'has'); b.title = FJ.plural(count[iso], 'last date') + ' on ' + FJ.fmt(iso); b.addEventListener('click', () => { const g = document.getElementById('d-' + iso); if (g) g.scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
+      else b.disabled = true;
+      if (i < 0) b.style.visibility = 'hidden';
+      cal.append(b);
+    }
+    // groups
+    const groups = [['Today', 0, 0], ['Tomorrow', 1, 1], ['This week', 2, 7], ['Next week', 8, 14], ['Later this month and next', 15, 45], ['Further ahead', 46, 1e6]];
+    const box = $('#groups'); box.replaceChildren();
+    groups.forEach(([name, a, b]) => {
+      const g = list.filter((it) => it._st.days >= a && it._st.days <= b);
+      if (!g.length) return;
+      box.append(el('p', 'group-title', name + ' · ' + g.length));
+      const wrap = el('div', 'rows');
+      let lastDay = '';
+      g.forEach((it) => { const r = FJ.row(it); if (it.lastDate !== lastDay) { r.id = 'd-' + it.lastDate; lastDay = it.lastDate; } wrap.append(r); });
+      box.append(wrap);
+    });
+    if (!list.length) box.append(el('p', 'empty', mode === 'mine' ? 'No known last dates in your view. Try “All of India”.' : 'No known last dates.'));
+    $('#ics').onclick = () => FJ.downloadICS(list, mode === 'mine' ? 'last-dates-my-view.ics' : 'last-dates-india.ics');
+  }
+  FJ.load().then((d) => { data = d; render(); }).catch((e) => FJ.fail($('#groups'), e));
+  $('#v-mine').addEventListener('click', () => { mode = 'mine'; history.replaceState(null, '', location.pathname); render(); });
+  $('#v-all').addEventListener('click', () => { mode = 'all'; history.replaceState(null, '', '?all=1'); render(); });
+  let t; $('#q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 250); });
+})();
+</script>
+</body>
+</html>

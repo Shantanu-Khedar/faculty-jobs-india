@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My list – Faculty Jobs India</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+  .mine-item { display: grid; grid-template-columns: 1fr 260px; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  @media (max-width: 760px) { .mine-item { grid-template-columns: 1fr; } }
+  .mine-item h3 { font-size: 1rem; margin: 0 0 2px; }
+  .mine-item h3 a { color: var(--fg); text-decoration: none; } .mine-item h3 a:hover { color: var(--accent); text-decoration: underline; }
+  .mine-item .side { display: flex; flex-direction: column; gap: 8px; }
+  .mine-item select { min-height: 36px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="page-head">
+    <h1>My list</h1>
+    <p class="lede">Posts you have marked on the Jobs page, with a note for each. Your list is saved only in this browser on this device: use “Export” to keep a copy or move it to another device.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="toolbar" style="margin-top:14px">
+    <p class="count" id="count"></p>
+    <div class="seg">
+      <button class="btn small primary" id="ics" type="button">Add my last dates to calendar</button>
+      <button class="btn small" id="export" type="button">Export</button>
+      <label class="btn small" for="import">Import<input type="file" id="import" accept="application/json,.json" class="sr-only"></label>
+    </div>
+  </div>
+  <div id="groups"><p class="loading">Loading…</p></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="core.js"></script>
+<script>
+(() => {
+  const {$, el} = FJ;
+  FJ.chrome('saved');
+  let byId = new Map();
+  const ORDER = ['Interested', 'Applied', 'Interview', 'Not eligible', 'Not for me'];
+  function itemFor(id, m) {
+    const it = byId.get(id);
+    if (it) return it;
+    const x = {id, title: m.t || '(notice no longer listed)', source: m.src || '', url: m.u || '', lastDate: m.d || '', state: m.st || '', baseline: true};
+    x._st = FJ.statusOf(x);
+    return x;
+  }
+  function render() {
+    const mine = FJ.mine.all();
+    const ids = Object.keys(mine);
+    $('#kpis').replaceChildren(...ORDER.slice(0, 4).map((s) => {
+      const k = el('div', 'kpi');
+      k.append(el('p', 'label', s), el('p', 'value', String(ids.filter((id) => mine[id].s === s).length)));
+      return k;
+    }));
+    $('#count').textContent = ids.length ? FJ.plural(ids.length, 'post') + ' on your list.' : '';
+    const box = $('#groups'); box.replaceChildren();
+    if (!ids.length) {
+      const e = el('div', 'empty');
+      e.append('Nothing here yet. On the ');
+      const a = el('a', '', 'Jobs page'); a.href = 'jobs.html';
+      e.append(a, ', use “☆ Add to my list” on any post.');
+      box.append(e);
+      return;
+    }
+    ORDER.forEach((s) => {
+      const list = ids.filter((id) => (mine[id].s || 'Interested') === s).map((id) => [id, mine[id], itemFor(id, mine[id])]);
+      if (!list.length) return;
+      list.sort((a, b) => ((a[2]._st.days ?? 1e6) < 0 ? 1e6 : (a[2]._st.days ?? 1e6)) - ((b[2]._st.days ?? 1e6) < 0 ? 1e6 : (b[2]._st.days ?? 1e6)));
+      box.append(el('p', 'group-title', s + ' · ' + list.length));
+      const wrap = el('div', 'rows');
+      list.forEach(([id, m, it]) => {
+        const c = el('div', 'mine-item');
+        const main = el('div');
+        const h = el('h3'); const a = FJ.link(it.title, it.url); h.append(a || it.title); main.append(h);
+        main.append(el('p', 'small muted', [it.source, it.state].filter(Boolean).join(' · ') + (m.at ? ' · added ' + FJ.fmt(m.at) : '')));
+        main.append(FJ.statusLine(it));
+        const side = el('div', 'side');
+        const sel = FJ.mineSelect(it);
+        sel.addEventListener('change', () => setTimeout(render, 50));
+        const note = el('textarea'); note.placeholder = 'Notes: documents sent, application no., interview date…'; note.value = m.n || '';
+        note.setAttribute('aria-label', 'Note for ' + it.title);
+        note.addEventListener('change', () => { FJ.mine.set(it, {s: (FJ.mine.get(id) || {}).s || 'Interested', n: note.value.trim()}); FJ.toast('Note saved'); });
+        side.append(sel, note);
+        c.append(main, side);
+        wrap.append(c);
+      });
+      box.append(wrap);
+    });
+  }
+  Promise.all([FJ.load(), FJ.loadArchive()]).then(([d, old]) => {
+    byId = new Map(d.items.concat(old).map((it) => [it.id, it]));
+    render();
+  }).catch((e) => { render(); console.warn(e); });
+  $('#ics').addEventListener('click', () => {
+    const mine = FJ.mine.all();
+    FJ.downloadICS(Object.keys(mine).filter((id) => !['Not eligible', 'Not for me'].includes(mine[id].s)).map((id) => itemFor(id, mine[id])).filter((it) => it._st.open && it.lastDate), 'my-list-last-dates.ics');
+  });
+  $('#export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported: FJ.todayIST(), list: FJ.mine.all()}, null, 1)], {type: 'application/json'});
+    const a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'faculty-jobs-my-list-' + FJ.todayIST() + '.json';
+    document.body.append(a); a.click(); a.remove();
+  });
+  $('#import').addEventListener('change', (e) => {
+    const file = e.target.files[0]; if (!file) return;
+    file.text().then((txt) => {
+      const obj = JSON.parse(txt);
+      const list = obj.list || obj;
+      if (typeof list !== 'object' || Array.isArray(list)) throw new Error('not a My list file');
+      FJ.mine.replace({...FJ.mine.all(), ...list});
+      FJ.toast('Imported ' + FJ.plural(Object.keys(list).length, 'post'));
+      render();
+    }).catch((err) => FJ.toast('Could not import: ' + err.message));
+  });
+})();
+</script>
+</body>
+</html>

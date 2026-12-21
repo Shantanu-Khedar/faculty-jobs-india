@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status of the daily checks – Faculty Jobs India</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+  .hand { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hand a { font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; text-decoration: none; background: var(--panel); }
+  .hand a.hp { font-weight: 650; }
+  .chart-box { padding: 14px 16px; }
+  .chart text { font-size: 10px; fill: var(--muted); font-family: var(--sans); }
+  .legend-row { display: flex; gap: 16px; font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .legend-row i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="page-head">
+    <h1>Status of the daily checks</h1>
+    <p class="lede">Two checks run every day: one on GitHub’s servers (most sites) and one on a computer in India (sites that block servers abroad). After each, the site’s list is rebuilt. If a check stops, an issue is opened on GitHub, which emails the owner.</p>
+  </div>
+  <div id="problems"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Last 30 days</h2>
+  <div class="panel chart-box"><div id="chart"><p class="loading">Loading…</p></div>
+    <div class="legend-row"><span><i style="background:var(--accent)"></i>Pages read from GitHub</span><span><i style="background:var(--open)"></i>Pages read from India</span><span><i style="background:var(--soon)"></i>Open posts</span></div>
+  </div>
+
+  <h2>Open these by hand</h2>
+  <p class="lede small">These official pages blocked the check or were down in the latest run, so new notices there may be missing. Haryana and Punjab first.</p>
+  <div class="hand" id="hand"></div>
+
+  <h2 id="audit">Monthly website check</h2>
+  <p class="lede small" id="audit-note">Once a month every listed website is opened from the computer in India to make sure each address still belongs to that institution.</p>
+  <div class="tablewrap" id="audit-box" hidden><table><thead><tr><th>Institution</th><th>Problem</th><th>Likely correct address</th></tr></thead><tbody id="audit-rows"></tbody></table></div>
+
+  <h2>Every source, latest result</h2>
+  <div class="toolbar">
+    <input type="search" id="hq" placeholder="Filter by name, state or error…" style="max-width:340px">
+    <label class="check"><input type="checkbox" id="hbad"> Only the ones that failed</label>
+  </div>
+  <div class="tablewrap" style="max-height:620px;overflow:auto"><table><thead><tr><th>Institution</th><th>State</th><th>Checked from</th><th>Result</th><th>Notices</th></tr></thead><tbody id="health"></tbody></table></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="core.js"></script>
+<script>
+(() => {
+  const {$, el} = FJ;
+  FJ.chrome('status');
+  FJ.loadStatus().then((s) => {
+    const c = s.checks || {};
+    const t = FJ.todayIST();
+    const age = (d) => d ? Math.round(FJ.dnum(t) - FJ.dnum(d)) : null;
+    const when = (x) => !x ? 'never' : FJ.fmt(x.checkedDate) + ', ' + String(x.checkedAt || '').slice(11, 16) + ' IST';
+    const health = s.health || [];
+    const ok = health.filter((h) => h.ok).length;
+    const offline = health.filter((h) => h.offline).length;
+    const kp = [
+      ['GitHub check', when(c.main), c.main ? c.main.sourcesOk + ' pages read · ' + (c.main.newToday || 0) + ' new notices' : '', age(c.main && c.main.checkedDate) > 1 ? 'soon' : 'open'],
+      ['India check (your Mac)', when(c.india), c.india ? c.india.sourcesOk + ' of ' + c.india.sourcesTotal + ' pages read · ' + (c.india.newToday || 0) + ' new' : '', age(c.india && c.india.checkedDate) > 2 ? 'soon' : 'open'],
+      ['Official pages read', ok + ' / ' + health.length, offline + ' college websites offline (address lapsed)', ''],
+      ['Open posts', String(s.openNow), (s.inView || 0) + ' in your default view', ''],
+    ];
+    $('#kpis').replaceChildren(...kp.map(([l, v, n, cls]) => { const k = el('div', 'kpi ' + cls); k.append(el('p', 'label', l), el('p', 'value', v), el('p', 'note', n)); k.querySelector('.value').style.fontSize = v.length > 12 ? '1.25rem' : ''; return k; }));
+    const pb = $('#problems');
+    if ((s.problems || []).length) {
+      const box = el('div', 'callout bad');
+      box.append(el('p', '', 'Needs attention:'));
+      const ul = el('ul'); s.problems.forEach((p) => ul.append(el('li', '', p))); box.append(ul);
+      const a = el('a', '', 'How to fix it'); a.href = 'about.html#maintain'; box.append(a);
+      pb.append(box);
+    } else {
+      pb.append(el('div', 'callout', 'Both checks ran normally. List rebuilt ' + FJ.fmt(s.builtAt) + ' at ' + String(s.builtAt).slice(11, 16) + ' IST.'));
+    }
+    // chart
+    const hist = (s.history || []).slice(-30);
+    const W = 760, H = 180, P = 26, bw = Math.max(6, Math.min(22, (W - 2 * P) / Math.max(hist.length, 1) - 4));
+    const maxPages = Math.max(1, ...hist.map((h) => (h.mainOk || 0) + (h.indiaOk || 0)));
+    const maxOpen = Math.max(1, ...hist.map((h) => h.open || 0));
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('class', 'chart'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Pages read and open posts per day');
+    const add = (tag, attrs, text) => { const n = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v)); if (text) n.textContent = text; svg.append(n); return n; };
+    const step = (W - 2 * P) / Math.max(hist.length, 1);
+    const y = (v, max) => H - P - (H - 2 * P) * v / max;
+    let line = '';
+    hist.forEach((h, i) => {
+      const x = P + i * step + (step - bw) / 2;
+      const a = h.mainOk || 0, b = h.indiaOk || 0;
+      add('rect', {x, y: y(a, maxPages), width: bw, height: H - P - y(a, maxPages), fill: 'var(--accent)', rx: 2}).append(Object.assign(document.createElementNS(ns, 'title'), {textContent: h.date + ': ' + a + ' from GitHub'}));
+      add('rect', {x, y: y(a + b, maxPages), width: bw, height: y(a, maxPages) - y(a + b, maxPages), fill: 'var(--open)', rx: 2}).append(Object.assign(document.createElementNS(ns, 'title'), {textContent: h.date + ': ' + b + ' from India'}));
+      line += (i ? 'L' : 'M') + (x + bw / 2) + ',' + y(h.open || 0, maxOpen);
+      if (i === 0 || i === hist.length - 1 || i % 7 === 0) add('text', {x: x + bw / 2, y: H - 8, 'text-anchor': 'middle'}, h.date.slice(5));
+    });
+    if (hist.length > 1) add('path', {d: line, fill: 'none', stroke: 'var(--soon)', 'stroke-width': 2});
+    hist.forEach((h, i) => add('circle', {cx: P + i * step + step / 2, cy: y(h.open || 0, maxOpen), r: 3, fill: 'var(--soon)'}));
+    add('text', {x: 2, y: 12}, maxPages + ' pages'); add('text', {x: W - 2, y: 12, 'text-anchor': 'end'}, maxOpen + ' open posts');
+    $('#chart').replaceChildren(svg);
+    if (hist.length < 3) $('#chart').append(el('p', 'small muted', 'The history starts on ' + FJ.fmt(hist.length ? hist[0].date : t) + '; a bar is added every day.'));
+    // by hand
+    const home = (h) => ['Haryana', 'Punjab', 'Chandigarh', 'Delhi'].includes(h.state) ? 0 : 1;
+    const bad = health.filter((h) => !h.ok && !h.pending && !h.offline).sort((a, b) => home(a) - home(b) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+    $('#hand').replaceChildren(...(bad.length ? bad.map((h) => { const a = FJ.link(h.name + ' · ' + h.state, h.url, home(h) ? '' : 'hp') || el('span', '', h.name); a.title = h.error || ''; return a; }) : [el('p', 'muted', 'None today.')]));
+    // audit
+    const au = s.audit;
+    if (au && au.ranAt) {
+      $('#audit-note').textContent = 'Last run ' + FJ.fmt(au.ranAt) + ': ' + au.checked + ' websites opened from India; ' + (au.problems.length ? au.problems.length + ' look wrong or broken. A likely correct address is shown where one was found; the fix is made in sources.json.' : 'no problems found.') + ' It runs again on the 1st of next month.';
+      if (au.problems.length) {
+        $('#audit-box').hidden = false;
+        $('#audit-rows').replaceChildren(...au.problems.map((p) => {
+          const tr = el('tr');
+          const n = el('td'); n.append(el('b', '', p.name), el('span', 'sub', [p.type, p.state].join(' · ')));
+          const cur = el('td'); cur.append(el('span', '', p.issue)); const ca = FJ.link(p.current, p.current); if (ca) { const sp = el('span', 'sub'); sp.append(ca); cur.append(sp); }
+          const sug = el('td'); const sa = FJ.link(p.suggestion, p.suggestion); sug.append(sa || el('span', 'muted', 'none found'));
+          tr.append(n, cur, sug);
+          return tr;
+        }));
+      }
+    } else $('#audit-note').textContent += ' It has not run yet; it runs on the 1st of each month.';
+    // full table
+    const draw = () => {
+      const q = $('#hq').value.trim().toLowerCase(), onlyBad = $('#hbad').checked;
+      const rows = health.filter((h) => (!onlyBad || !h.ok) && (!q || [h.name, h.state, h.error, h.type].join(' ').toLowerCase().includes(q)))
+        .sort((a, b) => (a.ok - b.ok) || a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+      $('#health').replaceChildren(...rows.map((h) => {
+        const tr = el('tr');
+        const n = el('td'); const a = FJ.link(h.name, h.url); n.append(a || h.name); if (h.type) n.append(el('span', 'sub', h.type));
+        tr.append(n, el('td', '', h.state), el('td', '', h.via === 'india' ? 'India' : 'GitHub'),
+          el('td', h.ok ? 'ok' : h.offline ? 'muted' : 'bad', h.ok ? 'Read OK (' + FJ.plural(h.pagesChecked || 0, 'page') + ')' : h.error || 'failed'),
+          el('td', 'num', h.ok ? String(h.matches) : '–'));
+        return tr;
+      }));
+    };
+    draw();
+    $('#hq').addEventListener('input', draw);
+    $('#hbad').addEventListener('change', draw);
+  }).catch((e) => FJ.fail($('#problems'), e));
+})();
+</script>
+</body>
+</html>

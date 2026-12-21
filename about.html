@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; guide – Faculty Jobs India</title>
+<meta name="description" content="How Faculty Jobs India reads official recruitment pages, how it decides whether a post is open, and how to look after the site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="prose">
+  <div class="page-head">
+    <h1>About this site, and how to look after it</h1>
+    <p class="lede">A free, automatic list of faculty posts at government universities, colleges and commissions in India. It is not an official site: always confirm in the official notice before applying.</p>
+    <nav class="toc" aria-label="On this page">
+      <a class="btn small" href="#open">“Open for…” explained</a><a class="btn small" href="#how">How it works</a><a class="btn small" href="#limits">Limits</a>
+      <a class="btn small" href="#eligibility">Eligibility</a><a class="btn small" href="#updates">Updates without opening the site</a>
+      <a class="btn small" href="#maintain">Looking after the site</a><a class="btn small" href="#alone">Running without your Mac</a><a class="btn small" href="#faq">FAQ</a>
+    </nav>
+  </div>
+
+  <h2 id="open">What “Open for…” means</h2>
+  <p>Under every post the site says how long it is still open, worked out from the notice itself and not from the day the site first saw it.</p>
+  <div class="legend">
+    <p class="status s-open"><span class="dot"></span><b>Open for 18 more days</b><span class="sub">The last date (or walk-in date) is in the notice, its title, or beside it on the website.</span></p>
+    <p class="status s-soon"><span class="dot"></span><b>Closing soon: 3 days left</b><span class="sub">Seven days or less to go. “Last day today” on the last day.</span></p>
+    <p class="status s-open"><span class="dot"></span><b>Open for about 9 more days</b><span class="sub">The notice says “within 21 days of publication”: the date is worked out from the notice’s own date.</span></p>
+    <p class="status s-recent"><span class="dot"></span><b>Probably open</b><span class="sub">No last date found, but the notice is dated within the last 45 days and is still on the official page.</span></p>
+    <p class="status s-rolling"><span class="dot"></span><b>Open: rolling advertisement</b><span class="sub">Applications accepted all year (common at IITs, NITs and IISERs).</span></p>
+    <p class="status s-unknown-new"><span class="dot"></span><b>Last date not found</b><span class="sub">No date anywhere, but the notice appeared on the official page in the last 30 days.</span></p>
+    <p class="status s-old"><span class="dot"></span><b>Probably closed</b><span class="sub">No last date found and the notice is more than 45 days old.</span></p>
+    <p class="status s-closed"><span class="dot"></span><b>Closed</b><span class="sub">The last date has passed. Shown under “Closed / older” on the Jobs page.</span></p>
+    <p class="status s-unknown"><span class="dot"></span><b>Date not known</b><span class="sub">No date at all, and the notice was already there when the site started reading that page.</span></p>
+  </div>
+  <p>The notice’s own date comes, best clue first, from the words “Dated …” in the notice, its file name or web address (for example <code>27052026_advt.pdf</code> or <code>/2026/06/</code>), the date shown beside it on the website, the PDF file’s own details, and the date the website gives for the file. “More details” on each post says where its dates came from.</p>
+
+  <h2 id="how">How it works</h2>
+  <ol>
+    <li><b>Every morning</b> a program on GitHub’s servers reads the official recruitment and notice pages of about 450 institutions and keeps the links that look like faculty recruitment notices (Assistant/Associate Professor, Professor, guest faculty, extension lecturer…).</li>
+    <li><b>A second check runs on a computer in India</b> (your Mac) for about 260 sites that refuse connections from abroad, mainly state commissions and Haryana and Punjab colleges. It runs whenever the Mac is awake; a missed day is caught up the next time.</li>
+    <li><b>Each new notice is opened and read</b>: the PDF (scanned PDFs are read by text recognition, in English and Hindi on GitHub and with macOS’s own text recognition on the Mac) or the notice page. From it come the last date, walk-in date, notice date, subjects, posts, type of appointment, advertisement number, pay and how to apply.</li>
+    <li><b>The list is rebuilt</b> after each check: the two checks are merged, the same notice found in two places becomes one post (with “Also listed at”), and the RSS feeds and calendars are written.</li>
+    <li><b>Once a month</b> every listed website is opened from India to make sure each address still belongs to that institution. Problems show on the <a href="status.html#audit">Status page</a>.</li>
+  </ol>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>Everything is read automatically and can be wrong: a date can be misread, a subject missed, a notice mislabelled. <b>Open the official notice before applying.</b> “Report a wrong date or detail” under each post opens a report on GitHub.</li>
+    <li>Some sites block automatic reading or are down on a given day; the <a href="status.html">Status page</a> lists them so you can open them yourself.</li>
+    <li>Government colleges in most states recruit regular Assistant Professors through the state commission (HPSC, PPSC, RPSC, UPESSC…) or the higher education department, so those pages are read too. Private colleges are not covered, except where a university portal lists their posts (marked “Private” or “Aided or private”).</li>
+    <li>Notices published only in newspapers and not on any website cannot be found.</li>
+    <li>“My list” is saved only in the browser you use. Export it from the My list page to keep a copy.</li>
+  </ul>
+
+  <h2 id="eligibility">Usual eligibility for Assistant Professor</h2>
+  <p>Under the UGC rules (Regulations 2018), usually a Master’s degree with at least 55% marks (50% for SC, ST, OBC non-creamy layer and persons with disabilities) and NET, SET or SLET, or a Ph.D. Many states also ask for the state language up to Class 10 (Hindi in Haryana, Punjabi in Punjab). UGC’s rules are being revised and each advertisement sets its own conditions, so the notice is what counts.</p>
+
+  <h2 id="updates">Updates without opening the site</h2>
+  <ul>
+    <li><b>Calendar:</b> subscribe to <a href="deadlines-mine.ics">last dates in your view</a> or <a href="deadlines.ics">all of India</a>. In Google Calendar: Other calendars → From URL → paste the link. It updates by itself every day.</li>
+    <li><b>RSS feed:</b> <a href="feed-mine.xml">new posts in your view</a> or <a href="feed.xml">all of India</a>, for any feed reader (Feedly, Inoreader, Thunderbird…).</li>
+    <li><b>One post:</b> “Add to calendar” on a post, or “Add last dates to calendar” on the Jobs, Closing soon and My list pages, downloads a calendar file with a reminder 3 days before.</li>
+  </ul>
+
+  <h2 id="maintain">Looking after the site</h2>
+  <p>Everything lives in the GitHub repository <a href="https://github.com/Shantanu-Khedar/faculty-jobs-india">Shantanu-Khedar/faculty-jobs-india</a>. Files can be edited in the browser: open the file on GitHub, click the pencil icon, change it, then “Commit changes”.</p>
+  <h3>Add or fix a college</h3>
+  <p>Edit <code>sources.json</code>. Each institution is one entry, for example:</p>
+  <pre>{"name": "Government College, Hisar", "state": "Haryana", "district": "Hisar",
+ "type": "Government college", "url": "https://www.gchisar.ac.in/",
+ "follow": true, "runOn": "india",
+ "pages": ["https://www.gchisar.ac.in/recruitment"]}</pre>
+  <ul>
+    <li><code>url</code>: the page read every day. <code>follow: true</code> also reads up to five recruitment, career or notice pages linked from it.</li>
+    <li><code>pages</code>: extra pages always read (the best place for a college’s own recruitment page).</li>
+    <li><code>runOn: "india"</code>: the site blocks servers abroad, so only the check from India reads it.</li>
+    <li><code>check: false</code>: listed on the Colleges page but not read (no working website).</li>
+  </ul>
+  <h3>Change the default view or turn off problem emails</h3>
+  <p>Edit <code>site-config.json</code>: <code>myView</code> holds the subjects and states the Home page, the Jobs page, <code>feed-mine.xml</code> and <code>deadlines-mine.ics</code> use. <code>"failureAlerts": false</code> stops the GitHub issue (and email) when a check stops. <code>recentDays</code> is how long a notice with no last date counts as probably open.</p>
+  <h3>Run a check now</h3>
+  <p>On GitHub, open <b>Actions</b>, pick the workflow and press <b>Run workflow</b>:</p>
+  <ul>
+    <li><b>Daily notice check</b>: GitHub’s check (runs by itself at 06:47 IST).</li>
+    <li><b>India check</b>: the check on your Mac (10:17 IST, or whenever the Mac is next awake).</li>
+    <li><b>Website audit</b>: the monthly website check (1st of each month).</li>
+    <li><b>Build website data</b>: rebuilds the lists; it runs by itself after each check and every evening.</li>
+  </ul>
+  <h3>If the check from India stops</h3>
+  <p>The Status page and a GitHub issue say so after three days without a run. Usually the Mac was asleep or off: keep it awake for an hour and the waiting run starts. If not, open GitHub → Settings → Actions → Runners: if the runner shows <i>Offline</i>, open Terminal in the folder where it was set up (usually <code>~/actions-runner</code>) and run <code>./svc.sh start</code>. If it still doesn’t start, run <code>./svc.sh status</code> and look at the last lines.</p>
+  <h3>The files</h3>
+  <ul>
+    <li><code>check_notices.py</code>: the daily check (reading pages and notices, dates, subjects).</li>
+    <li><code>build_site.py</code>: merges both checks into <code>data/</code>, writes the feeds and calendars, and opens the problem issue.</li>
+    <li><code>audit_sites.py</code>: the monthly website check.</li>
+    <li><code>notices.json</code>, <code>india.json</code>: raw results of the two checks. <code>data/jobs.json</code>, <code>data/archive.json</code>, <code>data/status.json</code>: what the website shows.</li>
+    <li><code>index.html</code>, <code>jobs.html</code>, <code>closing.html</code>, <code>institutions.html</code>, <code>saved.html</code>, <code>status.html</code>, <code>about.html</code>, <code>site.css</code> and <code>core.js</code>: the website.</li>
+  </ul>
+
+  <h2 id="alone">Running without your Mac</h2>
+  <p>The GitHub check needs nothing from you. Only the check from India needs a computer in India. To stop depending on your Mac, any always-on machine in India can take over; the same workflow runs on Linux too.</p>
+  <h3>Option 1: a free Oracle Cloud machine in Mumbai or Hyderabad</h3>
+  <ol>
+    <li>Sign up at Oracle Cloud Free Tier and choose <b>India West (Mumbai)</b> or <b>India South (Hyderabad)</b> as the home region (it can’t be changed later, and free machines exist only there). A card is needed for verification.</li>
+    <li>Create a compute instance with the Ampere (Arm) shape marked “Always Free eligible” and Ubuntu. If it says out of capacity, try again later or another availability domain.</li>
+    <li>Connect to it with SSH, then on GitHub open Settings → Actions → Runners → <b>New self-hosted runner</b>, choose <b>Linux</b> and <b>ARM64</b>, and run the commands shown there (they include a one-time token: paste it only into the machine’s terminal).</li>
+    <li>Make it start by itself: <code>sudo ./svc.sh install</code> then <code>sudo ./svc.sh start</code>.</li>
+    <li>Run the <b>India check</b> once by hand and look at the Status page. Some government sites block data-centre addresses too; if many sites fail from Oracle but work from your Mac, keep the Mac as well (both runners can stay connected; whichever is free takes the run).</li>
+  </ol>
+  <p class="small muted">Oracle may reclaim an Always Free machine that stays nearly idle for a week; upgrading the account to Pay As You Go (still free within the free limits) avoids that. Check Oracle’s current free-tier limits when you sign up.</p>
+  <h3>Option 2: a small computer at home</h3>
+  <p>A Raspberry Pi 4/5 or any old laptop running Linux, left on at home, works the same way (step 3 onwards) and uses a home internet address, which government sites rarely block.</p>
+
+  <h2 id="faq">Questions</h2>
+  <h3>A post was found recently but its last date passed long ago</h3>
+  <p>Colleges often keep old notices on their pages, and a page the site starts reading for the first time brings its old notices with it. The site now goes by the dates in the notice, so such posts show as “Closed” or “Probably closed” and stay out of “Open now”.</p>
+  <h3>Why is a college missing, or its website wrong?</h3>
+  <p>Use “Wrong website?” on the <a href="institutions.html">Colleges page</a>, or add it to <code>sources.json</code> as shown above.</p>
+  <h3>Can I see older notices?</h3>
+  <p>Yes: “Closed / older” or “Everything” on the <a href="jobs.html?all=1&amp;show=closed">Jobs page</a> loads every notice seen in the last five months.</p>
+</main>
+<footer id="site-footer"></footer>
+<script src="core.js"></script>
+<script>FJ.chrome('about');</script>
+</body>
+</html>

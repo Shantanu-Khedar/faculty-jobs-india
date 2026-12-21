@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs – Faculty Jobs India</title>
+<meta name="description" content="Search faculty openings at government universities and colleges in India by state, subject, post and last date.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-family='Georgia' font-size='20' fill='white' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main>
+  <div class="page-head">
+    <h1>Faculty jobs</h1>
+    <p class="lede">Each post shows how long it is still open, read from the notice itself. Posts whose last date has passed are under “Closed / older”.</p>
+  </div>
+  <div class="callout" id="default-note" hidden></div>
+  <div class="layout" style="margin-top:14px">
+    <aside class="panel filters collapsed" id="filters" aria-label="Filters">
+      <h2>Filters <button class="btn small ghost filter-toggle" id="toggle" type="button">More filters</button></h2>
+      <label class="field">Search
+        <input type="search" id="f-q" placeholder="University, subject, city, advt. no…">
+      </label>
+      <div class="field">Show
+        <div class="seg" id="f-show" role="group" aria-label="Show"></div>
+      </div>
+      <div class="more-filters">
+        <div class="field">State / UT <div id="f-states"></div></div>
+        <div class="field">Subject <div id="f-subjects"></div></div>
+        <label class="field">District <select id="f-district"><option value="">Pick one state first</option></select></label>
+        <label class="field">Post <select id="f-post"><option value="">Any post</option></select></label>
+        <label class="field">Institution type <select id="f-type"><option value="">Any type</option></select></label>
+        <label class="field">Govt / aided / private
+          <select id="f-fund"><option value="">All</option><option value="govt">Government</option><option value="aided">Govt-aided</option><option value="private">Private</option><option value="unknown">Not stated</option></select>
+        </label>
+        <label class="check"><input type="checkbox" id="f-unread"> With a subject chosen, also show notices whose subjects couldn’t be read</label>
+        <label class="check"><input type="checkbox" id="f-updates"> Also show updates for applicants (interview calls, lists, postponements)</label>
+        <div class="seg">
+          <button class="btn small" id="save-default" type="button">Save as my default</button>
+          <button class="btn small ghost" id="reset" type="button">Clear filters</button>
+        </div>
+        <p class="small muted" id="default-info" style="margin:0"></p>
+      </div>
+    </aside>
+    <section aria-live="polite">
+      <div class="toolbar">
+        <p class="count" id="count">Loading…</p>
+        <div class="seg">
+          <label class="sr-only" for="f-sort">Sort</label>
+          <select id="f-sort" style="width:auto">
+            <option value="new">Newest notice first</option>
+            <option value="deadline">Last date soonest</option>
+            <option value="left">Most time left</option>
+            <option value="name">Institution A–Z</option>
+          </select>
+          <button class="btn small" id="ics" type="button" title="Download the last dates of the posts listed here as a calendar file">Add last dates to calendar</button>
+        </div>
+      </div>
+      <div class="active-filters" id="active"></div>
+      <div class="list" id="results"></div>
+      <div class="more-wrap"><button class="btn" id="more" type="button" hidden>Show more</button></div>
+    </section>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="core.js"></script>
+<script>
+(() => {
+  const {$, el} = FJ;
+  FJ.chrome('jobs');
+  const PAGE = 30;
+  const DEF_KEY = 'fjt-default-query';
+  const SHOW = [['open', 'Open now'], ['soon', 'Closing in 7 days'], ['new', 'New this week'], ['closed', 'Closed / older'], ['all', 'Everything'], ['mine', 'My list']];
+  const f = {q: '', states: [], subjects: [], district: '', post: '', type: '', fund: '', show: 'open', sort: 'new', unread: true, updates: false, src: ''};
+  let data = null, items = [], archived = false, shown = PAGE, ms = {}, usingDefault = '';
+
+  function fromQuery(qs) {
+    const p = new URLSearchParams(qs);
+    f.q = p.get('q') || '';
+    f.states = (p.get('state') || '').split(',').map((s) => s.trim()).filter(Boolean);
+    f.subjects = (p.get('subject') || '').split(',').map((s) => s.trim()).filter(Boolean);
+    ['district', 'post', 'type', 'fund', 'src'].forEach((k) => { f[k] = p.get(k) || ''; });
+    f.show = p.get('show') || 'open';
+    f.sort = p.get('sort') || 'new';
+    f.unread = p.has('unread') ? p.get('unread') === '1' : true;
+    f.updates = p.get('updates') === '1';
+  }
+  function toQuery() {
+    const p = new URLSearchParams();
+    if (f.q) p.set('q', f.q);
+    if (f.states.length) p.set('state', f.states.join(','));
+    if (f.subjects.length) p.set('subject', f.subjects.join(','));
+    ['district', 'post', 'type', 'fund', 'src'].forEach((k) => { if (f[k]) p.set(k, f[k]); });
+    if (f.show !== 'open') p.set('show', f.show);
+    if (f.sort !== 'new') p.set('sort', f.sort);
+    if (!f.unread) p.set('unread', '0');
+    if (f.updates) p.set('updates', '1');
+    return p.toString();
+  }
+  const FILTER_KEYS = ['q', 'state', 'subject', 'district', 'post', 'type', 'fund', 'src', 'show', 'sort', 'unread', 'updates'];
+  function initialFilters(d) {
+    const p = new URLSearchParams(location.search);
+    if (p.get('all') === '1' || FILTER_KEYS.some((k) => p.has(k))) { fromQuery(location.search); return; }
+    const saved = FJ.store.get(DEF_KEY, null);
+    if (saved !== null) { fromQuery(saved); usingDefault = 'saved'; return; }
+    const v = d.myView || {};
+    if ((v.states && v.states.length) || (v.subjects && v.subjects.length)) {
+      fromQuery(FJ.viewUrl(v).split('?')[1]);
+      usingDefault = 'site';
+    }
+  }
+  function writeURL() {
+    const qs = toQuery();
+    history.replaceState(null, '', location.pathname + '?' + (qs || 'all=1'));
+  }
+
+  function needArchive() { return ['closed', 'all', 'mine'].includes(f.show) || f.updates; }
+  function ensureArchive() {
+    if (archived || !needArchive()) return Promise.resolve();
+    $('#count').textContent = 'Loading older notices…';
+    return FJ.loadArchive().then((old) => {
+      const ids = new Set(items.map((it) => it.id));
+      items = items.concat(old.filter((it) => !ids.has(it.id)));
+      archived = true;
+      buildDistricts();
+    });
+  }
+
+  function fillSelect(sel, values, first) {
+    const cur = sel.value;
+    sel.replaceChildren(new Option(first, ''), ...values.map((v) => new Option(v, v)));
+    if (values.includes(cur)) sel.value = cur;
+  }
+  function buildDistricts() {
+    const sel = $('#f-district');
+    if (f.states.length !== 1) { fillSelect(sel, [], f.states.length ? 'Pick one state for districts' : 'Pick one state first'); sel.disabled = true; f.district = ''; return; }
+    const ds = [...new Set(items.filter((it) => it.state === f.states[0]).map((it) => it.district).filter(Boolean))].sort();
+    fillSelect(sel, ds, ds.length ? 'Any district' : 'No districts listed');
+    sel.disabled = !ds.length;
+    sel.value = ds.includes(f.district) ? f.district : '';
+  }
+  function buildControls() {
+    $('#f-show').replaceChildren(...SHOW.map(([k, label]) => {
+      const b = el('button', 'btn small', label);
+      b.type = 'button'; b.dataset.k = k;
+      b.addEventListener('click', () => { f.show = k; onChange(); });
+      return b;
+    }));
+    const states = [...new Set(items.map((it) => it.state).filter((s) => s && s !== 'All India'))].sort();
+    ms.states = FJ.multiSelect($('#f-states'), states, f.states, 'All states', (v) => { f.states = v; buildDistricts(); onChange(); });
+    ms.subjects = FJ.multiSelect($('#f-subjects'), [...(data.subjectNames || [])].sort((a, b) => a.localeCompare(b)), f.subjects, 'Any subject', (v) => { f.subjects = v; onChange(); });
+    fillSelect($('#f-post'), data.postNames || [], 'Any post');
+    fillSelect($('#f-type'), [...new Set(items.map((it) => it.type).filter(Boolean))].sort(), 'Any type');
+    buildDistricts();
+  }
+  function syncControls() {
+    $('#f-q').value = f.q;
+    FJ.$$('#f-show button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === f.show)));
+    ms.states.set(f.states); ms.subjects.set(f.subjects);
+    $('#f-district').value = f.district; $('#f-post').value = f.post; $('#f-type').value = f.type; $('#f-fund').value = f.fund;
+    $('#f-sort').value = f.sort; $('#f-unread').checked = f.unread; $('#f-updates').checked = f.updates;
+    const saved = FJ.store.get(DEF_KEY, null);
+    $('#default-info').textContent = saved !== null ? 'Your saved default opens when you come to this page.' : 'Without a saved default, this page opens on the default view set for the site.';
+  }
+
+  function activeChips() {
+    const box = $('#active'); box.replaceChildren();
+    const add = (label, clear) => { const b = el('button', '', label); b.type = 'button'; b.title = 'Remove this filter'; b.addEventListener('click', () => { clear(); onChange(); }); box.append(b); };
+    if (f.q) add('“' + f.q + '”', () => { f.q = ''; });
+    f.states.forEach((s) => add(s, () => { f.states = f.states.filter((x) => x !== s); buildDistricts(); }));
+    if (f.district) add(f.district + ' district', () => { f.district = ''; });
+    f.subjects.forEach((s) => add(s, () => { f.subjects = f.subjects.filter((x) => x !== s); }));
+    if (f.post) add(f.post, () => { f.post = ''; });
+    if (f.type) add(f.type, () => { f.type = ''; });
+    if (f.fund) add(FJ.FUND[f.fund], () => { f.fund = ''; });
+    if (f.src) add('Only ' + f.src, () => { f.src = ''; });
+  }
+
+  function render() {
+    const rows = FJ.sort(items.filter((it) => FJ.matches(it, f)), f.sort);
+    const label = (SHOW.find(([k]) => k === f.show) || [, ''])[1].toLowerCase();
+    $('#count').replaceChildren('Showing ', el('b', '', String(Math.min(shown, rows.length))), ' of ', el('b', '', String(rows.length)), ' · ' + label);
+    activeChips();
+    $('#results').replaceChildren(...rows.slice(0, shown).map((it) => FJ.card(it)));
+    if (!rows.length) {
+      const e = el('div', 'empty');
+      e.append('Nothing matches. ');
+      if (f.subjects.length && !f.unread) e.append('Tick “also show notices whose subjects couldn’t be read”, or ');
+      const a = el('a', '', 'show all open posts in India'); a.href = 'jobs.html?all=1';
+      e.append(a, '.');
+      $('#results').append(e);
+    }
+    $('#more').hidden = rows.length <= shown;
+    $('#ics').onclick = () => FJ.downloadICS(rows.filter((it) => it._st.open && it.lastDate), 'faculty-job-last-dates.ics');
+    const note = $('#default-note');
+    if (usingDefault && data) {
+      note.hidden = false;
+      note.replaceChildren(el('b', '', usingDefault === 'saved' ? 'Your saved default view. ' : 'Default view: ' + ((data.myView || {}).label || '') + '. '));
+      const a = el('a', '', 'Show all of India'); a.href = 'jobs.html?all=1';
+      a.addEventListener('click', (e) => { e.preventDefault(); usingDefault = ''; fromQuery(''); syncControls(); buildDistricts(); onChange(); });
+      note.append(a);
+    } else note.hidden = true;
+  }
+  function onChange() {
+    shown = PAGE;
+    if (usingDefault && toQuery() !== (usingDefault === 'saved' ? FJ.store.get(DEF_KEY, '') : FJ.viewUrl(data.myView || {}).split('?')[1])) usingDefault = '';
+    writeURL();
+    syncControls();
+    ensureArchive().then(render);
+  }
+
+  FJ.load().then((d) => {
+    data = d;
+    items = d.items.slice();
+    initialFilters(d);
+    buildControls();
+    syncControls();
+    if (!usingDefault) writeURL();
+    return ensureArchive().then(render);
+  }).catch((e) => FJ.fail($('#results'), e));
+
+  let t;
+  $('#f-q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { f.q = $('#f-q').value.trim(); onChange(); }, 250); });
+  [['#f-district', 'district'], ['#f-post', 'post'], ['#f-type', 'type'], ['#f-fund', 'fund'], ['#f-sort', 'sort']].forEach(([s, k]) =>
+    $(s).addEventListener('change', () => { f[k] = $(s).value; onChange(); }));
+  $('#f-unread').addEventListener('change', () => { f.unread = $('#f-unread').checked; onChange(); });
+  $('#f-updates').addEventListener('change', () => { f.updates = $('#f-updates').checked; onChange(); });
+  $('#more').addEventListener('click', () => { shown += PAGE; render(); });
+  $('#reset').addEventListener('click', () => { fromQuery(''); usingDefault = ''; syncControls(); buildDistricts(); onChange(); });
+  $('#save-default').addEventListener('click', () => { FJ.store.set(DEF_KEY, toQuery()); usingDefault = 'saved'; syncControls(); render(); FJ.toast('Saved: this page will open with these filters'); });
+  $('#toggle').addEventListener('click', () => { const c = $('#filters').classList.toggle('collapsed'); $('#toggle').textContent = c ? 'More filters' : 'Fewer filters'; });
+  document.addEventListener('fj:mine', () => { if (f.show === 'mine') render(); });
+})();
+</script>
+</body>
+</html>
