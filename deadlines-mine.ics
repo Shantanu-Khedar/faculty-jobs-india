@@ -7,7 +7,7 @@ X-WR-CALNAME:Faculty job last dates — Mathematics in Haryana, Punjab, Chandiga
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:79498565bd2256@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Last date: Advertisement No. R&P/320/2026 for the post of Asso
@@ -20,7 +20,7 @@ URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
 END:VEVENT
 BEGIN:VEVENT
 UID:33ba5356bdde0c@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Last date: Walk-in Interview for the guest faculty in the Depa
@@ -33,7 +33,7 @@ URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
 END:VEVENT
 BEGIN:VEVENT
 UID:46f65759558ece@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Last date: Advertisement for the post of Assistant Professor o
@@ -46,7 +46,7 @@ URL:https://www.du.ac.in/index.php?mact=News\,cntnt01\,detail\,0&cntnt
 END:VEVENT
 BEGIN:VEVENT
 UID:dfbb19044df7b4@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Last date: LINCOLN COLLEGE OF LAW\, SIRHIND Lincoln College of
@@ -59,7 +59,7 @@ URL:https://faculty.learnpunjabi.org/JobPortal/AdvDetails.aspx?advid=5
 END:VEVENT
 BEGIN:VEVENT
 UID:f766b840d882a0@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Last date: SITUATION VACANT Attri College of Education for Gir
@@ -72,7 +72,7 @@ URL:https://faculty.learnpunjabi.org/JobPortal/AdvDetails.aspx?advid=5
 END:VEVENT
 BEGIN:VEVENT
 UID:c1584e36af6802@faculty-jobs-india
-DTSTAMP:20270101T083549Z
+DTSTAMP:20270101T134244Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Last date: Teaching Faculty Job 2026 at Dr B R Ambedkar NIT Ja
